@@ -1,0 +1,410 @@
+{
+  "audit": {
+    "retention_days": 365
+  },
+  "budgets": {
+    "max_ci_attempts": 3,
+    "max_items_per_run": 1,
+    "max_parallel_agents": 3,
+    "max_poll_minutes": 30,
+    "max_review_rounds": 3,
+    "max_run_minutes": 240,
+    "max_test_reruns": 2,
+    "paid_tools": "ask",
+    "poll_interval_seconds": 30
+  },
+  "completion": {
+    "allow_closing_keywords": false,
+    "deploy_evidence": "recorded",
+    "on_premature_close": "reopen",
+    "release_environments": [],
+    "requires_ci": "auto",
+    "requires_independent_review": true,
+    "requires_pr": "auto",
+    "requires_release": false
+  },
+  "continuous": {
+    "scope": {
+      "all_ready": false,
+      "items": [],
+      "parents": []
+    }
+  },
+  "gates": {
+    "architecture": {
+      "approved_at": "2030-01-01T00:00:00Z",
+      "approved_by": "product.owner",
+      "mode": "human",
+      "scope": {
+        "all": false,
+        "items": [],
+        "parents": []
+      },
+      "source": "mode-preset"
+    },
+    "deploy": {
+      "approved_at": "2030-01-01T00:00:00Z",
+      "approved_by": "product.owner",
+      "mode": "human",
+      "scope": {
+        "all": false,
+        "items": [],
+        "parents": []
+      },
+      "source": "mode-preset"
+    },
+    "design": {
+      "approved_at": "2030-01-01T00:00:00Z",
+      "approved_by": "product.owner",
+      "mode": "delegated",
+      "scope": {
+        "all": true,
+        "items": [],
+        "parents": []
+      },
+      "source": "mode-preset"
+    },
+    "final_acceptance": {
+      "approved_at": "2030-01-01T00:00:00Z",
+      "approved_by": "product.owner",
+      "mode": "human",
+      "scope": {
+        "all": false,
+        "items": [],
+        "parents": []
+      },
+      "source": "mode-preset"
+    },
+    "implementation_plan": {
+      "approved_at": "2030-01-01T00:00:00Z",
+      "approved_by": "product.owner",
+      "mode": "delegated",
+      "scope": {
+        "all": true,
+        "items": [],
+        "parents": []
+      },
+      "source": "mode-preset"
+    },
+    "merge": {
+      "approved_at": "2030-01-01T00:00:00Z",
+      "approved_by": "product.owner",
+      "mode": "human",
+      "scope": {
+        "all": false,
+        "items": [],
+        "parents": []
+      },
+      "source": "mode-preset"
+    },
+    "next_item": {
+      "approved_at": "2030-01-01T00:00:00Z",
+      "approved_by": "product.owner",
+      "mode": "human",
+      "scope": {
+        "all": false,
+        "items": [],
+        "parents": []
+      },
+      "source": "mode-preset"
+    },
+    "requirements_baseline": {
+      "approved_at": "2030-01-01T00:00:00Z",
+      "approved_by": "product.owner",
+      "mode": "human",
+      "scope": {
+        "all": false,
+        "items": [],
+        "parents": []
+      },
+      "source": "mode-preset"
+    }
+  },
+  "hook_auto_allow": false,
+  "mode": "autonomous-development",
+  "mode_history": [
+    {
+      "at": "2030-01-01T00:00:00Z",
+      "by": "unapproved-default",
+      "mode": "autonomous-development",
+      "previous": "autonomous-development"
+    },
+    {
+      "at": "2030-01-01T00:00:00Z",
+      "by": "product.owner",
+      "mode": "autonomous-development",
+      "previous": "autonomous-development"
+    }
+  ],
+  "models": {
+    "escalation": {
+      "after_failures": 2,
+      "ceiling": "deep",
+      "max_tier": "ask",
+      "max_tier_uses_per_run": 1
+    },
+    "roles": {
+      "factory-architect": "deep",
+      "factory-backend": "standard",
+      "factory-designer": "standard",
+      "factory-devops": "standard",
+      "factory-docs": "fast",
+      "factory-mobile": "standard",
+      "factory-product-analyst": "standard",
+      "factory-qa": "standard",
+      "factory-researcher": "fast",
+      "factory-reviewer": "deep",
+      "factory-security": "deep",
+      "factory-web": "standard",
+      "orchestrator": "standard"
+    },
+    "tiers": {
+      "deep": "opus",
+      "fast": "haiku",
+      "max": "fable",
+      "standard": "sonnet"
+    }
+  },
+  "paused": {
+    "active": false
+  },
+  "permissions": {
+    "commit": {
+      "approved_at": "2030-01-01T00:00:00Z",
+      "approved_by": "product.owner",
+      "decision": "allow",
+      "limits": {},
+      "scope": {
+        "branches": [],
+        "environments": [],
+        "projects": [],
+        "providers": [],
+        "repositories": []
+      },
+      "source": "mode-preset",
+      "valid_until": null
+    },
+    "deploy": {
+      "approved_at": "2030-01-01T00:00:00Z",
+      "approved_by": "product.owner",
+      "decision": "allow",
+      "limits": {},
+      "scope": {
+        "branches": [],
+        "environments": [
+          "staging"
+        ],
+        "projects": [],
+        "providers": [],
+        "repositories": []
+      },
+      "source": "grant",
+      "valid_until": "2030-06-30T00:00:00Z"
+    },
+    "design": {
+      "approved_at": "2030-01-01T00:00:00Z",
+      "approved_by": "product.owner",
+      "decision": "allow",
+      "limits": {},
+      "scope": {
+        "branches": [],
+        "environments": [],
+        "projects": [],
+        "providers": [],
+        "repositories": []
+      },
+      "source": "mode-preset",
+      "valid_until": null
+    },
+    "infrastructure": {
+      "approved_at": "2030-01-01T00:00:00Z",
+      "approved_by": "product.owner",
+      "decision": "deny",
+      "limits": {},
+      "scope": {
+        "branches": [],
+        "environments": [],
+        "projects": [],
+        "providers": [],
+        "repositories": []
+      },
+      "source": "mode-preset",
+      "valid_until": null
+    },
+    "install_dependencies": {
+      "approved_at": "2030-01-01T00:00:00Z",
+      "approved_by": "product.owner",
+      "decision": "allow",
+      "limits": {},
+      "scope": {
+        "branches": [],
+        "environments": [],
+        "projects": [],
+        "providers": [],
+        "repositories": []
+      },
+      "source": "mode-preset",
+      "valid_until": null
+    },
+    "local_edit": {
+      "approved_at": "2030-01-01T00:00:00Z",
+      "approved_by": "product.owner",
+      "decision": "allow",
+      "limits": {},
+      "scope": {
+        "branches": [],
+        "environments": [],
+        "projects": [],
+        "providers": [],
+        "repositories": []
+      },
+      "source": "mode-preset",
+      "valid_until": null
+    },
+    "merge": {
+      "approved_at": "2030-01-01T00:00:00Z",
+      "approved_by": "product.owner",
+      "decision": "deny",
+      "limits": {},
+      "scope": {
+        "branches": [],
+        "environments": [],
+        "projects": [],
+        "providers": [],
+        "repositories": []
+      },
+      "source": "mode-preset",
+      "valid_until": null
+    },
+    "pr_approve": {
+      "approved_at": "2030-01-01T00:00:00Z",
+      "approved_by": "product.owner",
+      "decision": "deny",
+      "limits": {},
+      "scope": {
+        "branches": [],
+        "environments": [],
+        "projects": [],
+        "providers": [],
+        "repositories": []
+      },
+      "source": "mode-preset",
+      "valid_until": null
+    },
+    "pr_create": {
+      "approved_at": "2030-01-01T00:00:00Z",
+      "approved_by": "product.owner",
+      "decision": "allow",
+      "limits": {},
+      "scope": {
+        "branches": [],
+        "environments": [],
+        "projects": [],
+        "providers": [],
+        "repositories": []
+      },
+      "source": "mode-preset",
+      "valid_until": null
+    },
+    "push": {
+      "approved_at": "2030-01-01T00:00:00Z",
+      "approved_by": "product.owner",
+      "decision": "allow",
+      "limits": {},
+      "scope": {
+        "branches": [],
+        "environments": [],
+        "projects": [],
+        "providers": [],
+        "repositories": []
+      },
+      "source": "mode-preset",
+      "valid_until": null
+    },
+    "release_create": {
+      "approved_at": "2030-01-01T00:00:00Z",
+      "approved_by": "product.owner",
+      "decision": "deny",
+      "limits": {},
+      "scope": {
+        "branches": [],
+        "environments": [],
+        "projects": [],
+        "providers": [],
+        "repositories": []
+      },
+      "source": "mode-preset",
+      "valid_until": null
+    },
+    "research": {
+      "approved_at": "2030-01-01T00:00:00Z",
+      "approved_by": "product.owner",
+      "decision": "allow",
+      "limits": {},
+      "scope": {
+        "branches": [],
+        "environments": [],
+        "projects": [],
+        "providers": [],
+        "repositories": []
+      },
+      "source": "mode-preset",
+      "valid_until": null
+    },
+    "rollback": {
+      "approved_at": "2030-01-01T00:00:00Z",
+      "approved_by": "product.owner",
+      "decision": "deny",
+      "limits": {},
+      "scope": {
+        "branches": [],
+        "environments": [],
+        "projects": [],
+        "providers": [],
+        "repositories": []
+      },
+      "source": "mode-preset",
+      "valid_until": null
+    },
+    "tracker_write": {
+      "approved_at": "2030-01-01T00:00:00Z",
+      "approved_by": "product.owner",
+      "decision": "allow",
+      "limits": {},
+      "scope": {
+        "branches": [],
+        "environments": [],
+        "projects": [],
+        "providers": [],
+        "repositories": []
+      },
+      "source": "mode-preset",
+      "valid_until": null
+    }
+  },
+  "protected_branches": [
+    "main",
+    "master"
+  ],
+  "schema_version": 1,
+  "self_approval": "forbidden",
+  "sync": {
+    "auto_close_duplicates": false,
+    "backoff_base_seconds": 2,
+    "backoff_cap_seconds": 300,
+    "comment_events": [
+      "start",
+      "blocked",
+      "unblocked",
+      "pr",
+      "review",
+      "merged",
+      "released",
+      "done",
+      "cancelled",
+      "reopened"
+    ],
+    "max_attempts": 5,
+    "offline_development": true
+  }
+}

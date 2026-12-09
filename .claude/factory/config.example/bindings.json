@@ -1,0 +1,18 @@
+{
+  "repo": {
+    "bound_at": "2030-01-01T00:00:00Z",
+    "bound_by": "product.owner",
+    "owner": "OWNER",
+    "provider": "github",
+    "repo": "REPO"
+  },
+  "schema_version": 1,
+  "tracker": {
+    "bound_at": "2030-01-01T00:00:00Z",
+    "bound_by": "product.owner",
+    "organization_url": "https://dev.azure.com/ORG",
+    "project": "PROJECT",
+    "provider": "azure",
+    "team": "PROJECT Team"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "title": "Repository and tracker bindings (.factory/config/bindings.json). Never contains credentials.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "repo",
+    "tracker"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer"
+    },
+    "repo": {
+      "type": "object",
+      "required": [
+        "provider"
+      ],
+      "properties": {
+        "provider": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "github",
+            "azure",
+            "mock",
+            "local",
+            null
+          ]
+        },
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        },
+        "organization_url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "project": {
+          "type": "string"
+        },
+        "team": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "default_branch": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ci": {
+          "type": "boolean"
+        },
+        "required_reviews": {
+          "type": "integer"
+        },
+        "bound_by": {
+          "type": "string"
+        },
+        "bound_at": {
+          "type": "string"
+        }
+      }
+    },
+    "tracker": {
+      "type": "object",
+      "required": [
+        "provider"
+      ],
+      "properties": {
+        "provider": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "github",
+            "azure",
+            "mock",
+            "local",
+            null
+          ]
+        },
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        },
+        "organization_url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "project": {
+          "type": "string"
+        },
+        "team": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "default_branch": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ci": {
+          "type": "boolean"
+        },
+        "required_reviews": {
+          "type": "integer"
+        },
+        "bound_by": {
+          "type": "string"
+        },
+        "bound_at": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "$comment": "Validated by factorylib/schema.py (a JSON-Schema subset)."
+}

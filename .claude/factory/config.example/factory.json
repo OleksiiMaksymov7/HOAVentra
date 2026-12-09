@@ -1,0 +1,28 @@
+{
+  "assumptions": [],
+  "decisions": [
+    {
+      "at": "2030-01-01T00:00:00Z",
+      "by": "product.owner",
+      "class": "technical",
+      "decision": "npm test",
+      "id": "dec-000000000000",
+      "title": "Test command"
+    }
+  ],
+  "docs_dir": "specs",
+  "factory_version": "1.0.0",
+  "init": {
+    "approved_at": "2030-01-01T00:00:00Z",
+    "approved_by": "product.owner",
+    "installed_at": "2030-01-01T00:00:00Z",
+    "status": "initialized"
+  },
+  "project": {
+    "fingerprint": null,
+    "id": "prj-000000000000",
+    "kind": "existing",
+    "name": "example-project"
+  },
+  "schema_version": 1
+}

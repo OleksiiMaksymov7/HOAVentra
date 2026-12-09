@@ -1,0 +1,225 @@
+{
+  "title": "Autonomy policy (.factory/config/policy.json)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "mode",
+    "permissions",
+    "gates",
+    "budgets",
+    "completion",
+    "sync",
+    "paused",
+    "protected_branches"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "guided",
+        "autonomous-development",
+        "autonomous-delivery",
+        "continuous"
+      ]
+    },
+    "pending_approval": {
+      "type": "boolean"
+    },
+    "mode_history": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "paused": {
+      "type": "object",
+      "required": [
+        "active"
+      ],
+      "properties": {
+        "active": {
+          "type": "boolean"
+        }
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "decision",
+          "scope",
+          "approved_by",
+          "approved_at",
+          "source"
+        ],
+        "properties": {
+          "decision": {
+            "type": "string",
+            "enum": [
+              "allow",
+              "ask",
+              "deny"
+            ]
+          },
+          "scope": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "limits": {
+            "type": "object"
+          },
+          "valid_until": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "approved_by": {
+            "type": "string"
+          },
+          "approved_at": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "mode-preset",
+              "grant"
+            ]
+          }
+        }
+      }
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "mode",
+          "scope",
+          "approved_by"
+        ],
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "human",
+              "delegated"
+            ]
+          },
+          "scope": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "budgets": {
+      "type": "object",
+      "required": [
+        "max_ci_attempts",
+        "max_review_rounds",
+        "max_items_per_run",
+        "max_run_minutes"
+      ],
+      "additionalProperties": {
+        "type": [
+          "integer",
+          "string"
+        ]
+      }
+    },
+    "completion": {
+      "type": "object",
+      "required": [
+        "requires_release",
+        "release_environments"
+      ],
+      "properties": {
+        "requires_release": {
+          "type": "boolean"
+        },
+        "release_environments": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "requires_independent_review": {
+          "type": "boolean"
+        },
+        "requires_pr": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "always",
+            "never"
+          ]
+        },
+        "requires_ci": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "always",
+            "never"
+          ]
+        },
+        "allow_closing_keywords": {
+          "type": "boolean"
+        },
+        "on_premature_close": {
+          "type": "string",
+          "enum": [
+            "reopen",
+            "report"
+          ]
+        }
+      }
+    },
+    "sync": {
+      "type": "object",
+      "required": [
+        "max_attempts",
+        "backoff_base_seconds",
+        "backoff_cap_seconds"
+      ]
+    },
+    "protected_branches": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "hook_auto_allow": {
+      "type": "boolean"
+    },
+    "self_approval": {
+      "type": "string",
+      "const": "forbidden"
+    },
+    "continuous": {
+      "type": "object"
+    },
+    "audit": {
+      "type": "object"
+    },
+    "models": {
+      "type": "object",
+      "properties": {
+        "tiers": {"type": "object"},
+        "roles": {"type": "object"},
+        "escalation": {"type": "object"}
+      }
+    }
+  },
+  "$comment": "Validated by factorylib/schema.py (a JSON-Schema subset)."
+}

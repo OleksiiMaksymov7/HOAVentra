@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system: PRODUCT NAME</title>
+<style>
+  /* Replace the token values. Everything on this page is built from them. */
+  :root {
+    --color-bg: #ffffff;
+    --color-surface: #f5f6f8;
+    --color-text: #14171c;
+    --color-text-muted: #515966;
+    --color-border: #cfd4dc;
+    --color-primary: #1f4fd8;
+    --color-on-primary: #ffffff;
+    --color-success: #18794e;
+    --color-warning: #8a5a00;
+    --color-danger: #c22b2b;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.75rem;
+    --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-6: 1.5rem; --space-8: 2rem;
+    --radius: 6px;
+    --focus-ring: 0 0 0 3px rgba(31, 79, 216, 0.45);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-bg: #111317; --color-surface: #1b1e24; --color-text: #eceef2; --color-text-muted: #a9b1bd;
+      --color-border: #3a404b; --color-primary: #7ea2ff; --color-on-primary: #0b1020;
+      --color-success: #58c592; --color-warning: #e3b341; --color-danger: #ff8080;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: var(--space-8); background: var(--color-bg); color: var(--color-text);
+         font: var(--text-md)/1.5 var(--font-sans); max-width: 60rem; }
+  h1 { font-size: var(--text-xl); margin: 0 0 var(--space-2); }
+  h2 { font-size: var(--text-lg); margin: var(--space-8) 0 var(--space-3); border-bottom: 1px solid var(--color-border); padding-bottom: var(--space-2); }
+  p.note { color: var(--color-text-muted); font-size: var(--text-sm); margin: 0 0 var(--space-4); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: flex-start; }
+  .swatch { width: 9rem; border: 1px solid var(--color-border); border-radius: var(--radius); overflow: hidden; font-size: var(--text-xs); }
+  .swatch i { display: block; height: 3rem; }
+  .swatch span { display: block; padding: var(--space-2); font-family: var(--font-mono); }
+  .btn { font: inherit; padding: var(--space-2) var(--space-4); border-radius: var(--radius); border: 1px solid var(--color-border);
+         background: var(--color-surface); color: var(--color-text); cursor: pointer; min-height: 2.75rem; }
+  .btn.primary { background: var(--color-primary); color: var(--color-on-primary); border-color: var(--color-primary); }
+  .btn.danger { background: var(--color-danger); color: #ffffff; border-color: var(--color-danger); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn:focus-visible, input:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+  label { display: block; font-size: var(--text-sm); margin-bottom: var(--space-1); }
+  input[type=text] { font: inherit; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border);
+         border-radius: var(--radius); background: var(--color-bg); color: var(--color-text); width: 16rem; min-height: 2.75rem; }
+  input[aria-invalid=true] { border-color: var(--color-danger); }
+  .hint { font-size: var(--text-xs); color: var(--color-text-muted); margin-top: var(--space-1); }
+  .error { font-size: var(--text-xs); color: var(--color-danger); margin-top: var(--space-1); }
+  .card { border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--space-4); background: var(--color-surface); width: 18rem; }
+  .badge { display: inline-block; padding: 0 var(--space-2); border-radius: 999px; font-size: var(--text-xs); border: 1px solid currentColor; }
+  .badge.success { color: var(--color-success); } .badge.warning { color: var(--color-warning); } .badge.danger { color: var(--color-danger); }
+  table { border-collapse: collapse; width: 100%; font-size: var(--text-sm); }
+  th, td { text-align: left; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--color-border); }
+  code { font-family: var(--font-mono); font-size: var(--text-sm); }
+</style>
+</head>
+<body>
+<h1>Design system: PRODUCT NAME</h1>
+<p class="note">Status: draft. Direction approved by NAME on DATE. This page is the portable baseline:
+change the tokens in <code>:root</code>, keep the sections, and link it from work items as a design reference.</p>
+
+<h2>Principles</h2>
+<p class="note">Three to five statements that settle arguments, for example: content before chrome;
+one primary action per screen; every state is designed (empty, loading, error, success, no permission).</p>
+
+<h2>Colour</h2>
+<p class="note">State the contrast ratio of each text and background pair. Target: WCAG 2.2 AA
+(4.5:1 body text, 3:1 large text and interface components) unless the project sets a higher level.</p>
+<div class="row">
+  <div class="swatch"><i style="background:var(--color-primary)"></i><span>--color-primary</span></div>
+  <div class="swatch"><i style="background:var(--color-surface)"></i><span>--color-surface</span></div>
+  <div class="swatch"><i style="background:var(--color-text)"></i><span>--color-text</span></div>
+  <div class="swatch"><i style="background:var(--color-text-muted)"></i><span>--color-text-muted</span></div>
+  <div class="swatch"><i style="background:var(--color-success)"></i><span>--color-success</span></div>
+  <div class="swatch"><i style="background:var(--color-warning)"></i><span>--color-warning</span></div>
+  <div class="swatch"><i style="background:var(--color-danger)"></i><span>--color-danger</span></div>
+</div>
+
+<h2>Typography</h2>
+<p style="font-size:var(--text-xl);margin:0">Heading, extra large</p>
+<p style="font-size:var(--text-lg);margin:0">Heading, large</p>
+<p style="margin:0">Body text. Line length stays between 45 and 90 characters.</p>
+<p style="font-size:var(--text-sm);margin:0;color:var(--color-text-muted)">Small, muted supporting text</p>
+
+<h2>Spacing and layout</h2>
+<p class="note">Spacing uses the scale only: 1, 2, 3, 4, 6, 8. State breakpoints and the grid here.</p>
+
+<h2>Buttons</h2>
+<div class="row">
+  <button class="btn primary">Primary action</button>
+  <button class="btn">Secondary</button>
+  <button class="btn danger">Destructive</button>
+  <button class="btn" disabled>Disabled</button>
+</div>
+<p class="note">Minimum target 44 by 44 CSS pixels. Focus is always visible. Labels are verbs.</p>
+
+<h2>Form fields</h2>
+<div class="row">
+  <div><label for="f1">Label</label><input id="f1" type="text" value="Value"><div class="hint">Hint text explains the format.</div></div>
+  <div><label for="f2">Label</label><input id="f2" type="text" value="Wrong value" aria-invalid="true" aria-describedby="f2e"><div class="error" id="f2e">Say what is wrong and how to fix it.</div></div>
+</div>
+
+<h2>Feedback and status</h2>
+<div class="row">
+  <span class="badge success">Success</span><span class="badge warning">Warning</span><span class="badge danger">Error</span>
+</div>
+<p class="note">Status is never carried by colour alone: add text or an icon with a text alternative.</p>
+
+<h2>Containers</h2>
+<div class="row"><div class="card"><strong>Card title</strong><p style="margin:var(--space-2) 0 0">Supporting content.</p></div></div>
+
+<h2>Component inventory</h2>
+<table>
+  <thead><tr><th>Component</th><th>States</th><th>Keyboard</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td>Button</td><td>default, hover, focus, active, disabled, loading</td><td>Enter, Space</td><td></td></tr>
+    <tr><td>Text field</td><td>empty, filled, focus, invalid, disabled, read-only</td><td>Tab</td><td>error linked with aria-describedby</td></tr>
+    <tr><td>Dialog</td><td>open, closing</td><td>focus trapped, Escape closes</td><td>returns focus to the opener</td></tr>
+    <tr><td>List or table</td><td>empty, loading, partial, error, populated</td><td>arrow keys where interactive</td><td></td></tr>
+  </tbody>
+</table>
+
+<h2>Content</h2>
+<p class="note">Voice, terminology, capitalisation, date and number formats, and the standard wording for
+empty states and errors.</p>
+
+<h2>Motion</h2>
+<p class="note">Durations and easing. All motion respects <code>prefers-reduced-motion</code>.</p>
+</body>
+</html>

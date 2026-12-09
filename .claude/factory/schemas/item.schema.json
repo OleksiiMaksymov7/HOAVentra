@@ -1,0 +1,181 @@
+{
+  "title": "Work item record (.factory/state/items/<KEY>.json)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "key",
+    "correlation_id",
+    "type",
+    "title",
+    "phase",
+    "flags",
+    "acceptance_criteria",
+    "tracker",
+    "history",
+    "prs",
+    "findings",
+    "depends_on",
+    "test_matrix"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer"
+    },
+    "key": {
+      "type": "string",
+      "pattern": "^FAC-\\d{4,}$"
+    },
+    "correlation_id": {
+      "type": "string",
+      "pattern": "^fac-[0-9a-f]{12}$"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "epic",
+        "feature",
+        "story",
+        "task",
+        "bug",
+        "debt",
+        "spike"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "phase": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "needs_clarification",
+        "ready",
+        "in_progress",
+        "validation",
+        "review",
+        "awaiting_approval",
+        "ready_to_merge",
+        "merged",
+        "released",
+        "done"
+      ]
+    },
+    "disposition": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "cancelled",
+        "duplicate",
+        null
+      ]
+    },
+    "flags": {
+      "type": "object"
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^AC-\\d+$"
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "depends_on": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "parent": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "test_matrix": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "applicable"
+        ]
+      }
+    },
+    "prs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "number"
+        ]
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "severity",
+          "title",
+          "status"
+        ],
+        "properties": {
+          "severity": {
+            "type": "string",
+            "enum": [
+              "blocker",
+              "critical",
+              "high",
+              "medium",
+              "low",
+              "info"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "resolved",
+              "accepted"
+            ]
+          }
+        }
+      }
+    },
+    "tracker": {
+      "type": "object",
+      "required": [
+        "provider",
+        "id",
+        "conflicts"
+      ]
+    },
+    "history": {
+      "type": "array"
+    },
+    "head_commit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reopen_count": {
+      "type": "integer"
+    }
+  },
+  "$comment": "Validated by factorylib/schema.py (a JSON-Schema subset)."
+}

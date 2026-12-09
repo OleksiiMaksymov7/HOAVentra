@@ -1,0 +1,117 @@
+{
+  "title": "Factory installation record (.factory/config/factory.json)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "factory_version",
+    "project",
+    "init"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "factory_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+"
+    },
+    "project": {
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "fingerprint": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "new",
+            "existing"
+          ]
+        }
+      }
+    },
+    "init": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "installed",
+            "initialized"
+          ]
+        },
+        "approved_by": {
+          "type": "string"
+        }
+      }
+    },
+    "docs_dir": {
+      "type": "string"
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "class",
+          "decision",
+          "by",
+          "at"
+        ],
+        "properties": {
+          "class": {
+            "type": "string",
+            "enum": [
+              "business",
+              "architecture",
+              "technical",
+              "optional",
+              "blocking"
+            ]
+          }
+        }
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "confirmed",
+              "rejected"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "$comment": "Validated by factorylib/schema.py (a JSON-Schema subset)."
+}

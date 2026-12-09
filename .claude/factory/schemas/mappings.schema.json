@@ -1,0 +1,33 @@
+{
+  "title": "Lifecycle-to-provider workflow mapping (.factory/config/mappings.json)",
+  "type": "object",
+  "required": [
+    "schema_version"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer"
+    },
+    "tracker": {
+      "type": "object",
+      "required": [
+        "provider",
+        "fingerprint",
+        "valid",
+        "types"
+      ],
+      "properties": {
+        "valid": {
+          "type": "boolean"
+        },
+        "types": {
+          "type": "object"
+        },
+        "questions": {
+          "type": "array"
+        }
+      }
+    }
+  },
+  "$comment": "Validated by factorylib/schema.py (a JSON-Schema subset)."
+}
